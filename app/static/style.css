@@ -1,0 +1,233 @@
+:root{
+  --pad: 14px;
+  --radius: 18px;
+  --border: 1px solid #e6e6e6;
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; margin: 0; }
+
+body{
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #fff;
+  color: #111;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgba(0,0,0,0.06);
+}
+
+.screen{
+  min-height: 100dvh;
+  padding:
+    calc(var(--pad) + env(safe-area-inset-top))
+    var(--pad)
+    calc(var(--pad) + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.card{
+  width: 100%;
+  max-width: 820px;
+  min-height: 100%;
+  border: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.content{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.top{
+  padding: 22px;
+}
+
+.full-name{
+  font-size: clamp(30px, 7.6vw, 46px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.2px;
+  word-break: break-word;
+}
+
+.roles{
+  margin-top: 10px;
+  display: grid;
+  gap: 6px;
+}
+
+.job-title{
+  font-size: clamp(18px, 4.8vw, 26px);
+  font-weight: 800;
+  color: #222;
+  word-break: break-word;
+}
+
+.sub-role{
+  font-size: clamp(16px, 4.2vw, 22px);
+  font-weight: 650;
+  color: #333;
+  word-break: break-word;
+}
+
+.pill-row{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.pill{
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid #d0d0d0;
+  font-size: 15px;
+  font-weight: 750;
+  color: #222;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.phone-display{
+  margin-top: 18px;
+  font-size: clamp(20px, 5.8vw, 30px);
+  font-weight: 850;
+  color: #444;
+  word-break: break-word;
+}
+
+/* Mini profile */
+.profile{
+  margin-top: 18px;
+  border: 1px solid #ededed;
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.profile-row{
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  gap: 10px;
+  padding: 10px 6px;
+}
+
+.profile-row + .profile-row{
+  border-top: 1px solid #f0f0f0;
+}
+
+.label{
+  font-size: 12px;
+  font-weight: 900;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.value{
+  font-size: 15px;
+  font-weight: 650;
+  color: #222;
+  word-break: break-word;
+}
+
+.meta{
+  margin-top: auto;
+  padding: 12px 22px 10px;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Bottom bar: FLEX so it never pushes Skip off-screen */
+.bottom-bar{
+  padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+  border-top: var(--border);
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px);
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Called badge: very compact */
+.count-badge{
+  flex: 0 0 auto;
+  min-width: 38px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid #d6d6d6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 900;
+  color: #444;
+}
+
+/* Call grows to fill the middle, stays centered textually */
+a.call{
+  flex: 1 1 auto;
+  height: 64px;
+  border-radius: 16px;
+  border: 1px solid #bdbdbd;
+  font-weight: 900;
+  font-size: 22px;
+  color: #111;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Skip stays visible and reasonable on small widths */
+button.skip{
+  flex: 0 0 auto;
+  height: 64px;
+  border-radius: 16px;
+  border: 1px solid #bdbdbd;
+  background: #fff;
+  font-weight: 900;
+  font-size: 19px;
+  padding: 0 16px;
+  min-width: 96px; /* smaller so it fits */
+}
+
+.warn{ color: #b00020; font-weight: 900; }
+
+a.call:active, button.skip:active{ transform: scale(0.99); }
+
+/* Extra-tight phones */
+@media (max-width: 390px){
+  a.call, button.skip{ height: 60px; }
+  a.call{ font-size: 20px; }
+  button.skip{ font-size: 18px; min-width: 90px; padding: 0 14px; }
+  .count-badge{ min-width: 34px; height: 32px; font-size: 13px; }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark){
+  body{ background: #0b0b0b; color: #f1f1f1; }
+  .card{ background: #121212; border-color: #2a2a2a; }
+  .job-title{ color: #e7e7e7; }
+  .sub-role{ color: #cfcfcf; }
+  .pill{ border-color: #3a3a3a; color: #f1f1f1; }
+  .phone-display, .meta{ color: #bdbdbd; }
+  .profile{ border-color: #2a2a2a; background: #121212; }
+  .profile-row + .profile-row{ border-top-color: #262626; }
+  .label{ color: #9a9a9a; }
+  .value{ color: #f1f1f1; }
+  .bottom-bar{ background: rgba(18,18,18,0.92); border-top-color: #2a2a2a; }
+  .count-badge{ border-color: #3a3a3a; color: #d0d0d0; }
+  a.call, button.skip{ border-color: #3a3a3a; color: #f1f1f1; background: #121212; }
+}

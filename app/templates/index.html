@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Random Phone Picker</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+  <main class="screen">
+    <section class="card" aria-live="polite">
+      <div class="content">
+        <header class="top">
+          <div id="fullName" class="full-name">—</div>
+
+          <!-- Stacked roles -->
+          <div class="roles">
+            <div id="jobTitle" class="job-title">—</div>
+            <div id="subRole" class="sub-role">—</div>
+          </div>
+
+          <div class="pill-row">
+            <div id="industry" class="pill">—</div>
+          </div>
+
+          <div id="phoneDisplay" class="phone-display">—</div>
+
+          <!-- Mini profile -->
+          <div class="profile">
+            <div id="companyRow" class="profile-row">
+              <div class="label">Company</div>
+              <div id="company" class="value"></div>
+            </div>
+
+            <div id="locationRow" class="profile-row">
+              <div class="label">Location</div>
+              <div id="location" class="value"></div>
+            </div>
+
+            <div id="linkedinRow" class="profile-row">
+              <div class="label">LinkedIn</div>
+              <div id="linkedin" class="value"></div>
+            </div>
+          </div>
+        </header>
+
+        <div id="meta" class="meta"></div>
+      </div>
+
+      <!-- Bottom controls: flex so it never overflows -->
+      <footer class="bottom-bar">
+        <div id="calledCount" class="count-badge" aria-label="Call count">0</div>
+
+        <a id="callLink" class="call" href="#" role="button">Call</a>
+
+        <button id="skipBtn" class="skip" type="button">Skip</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
